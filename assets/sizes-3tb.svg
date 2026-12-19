@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286" role="img" aria-label="Bar chart of 3 TB table size by method. Uncompressed CSV 3.00 TB, CSV plus zlib 1.15 TB, CSV plus zstd level 19 776 GB, columnar plus zstd level 19 540 GB, columnar lossy 514 GB.">
+  <!-- self-contained light card so it reads on both light and dark GitHub themes -->
+  <rect x="0.5" y="0.5" width="719" height="285" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="34" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#1f2328">Storing a 3 TB user table (projected). Lower is better.</text>
+
+  <!-- row 0: Uncompressed CSV, 3000 GB -> 420px -->
+  <text x="246" y="81" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328">Uncompressed CSV</text>
+  <rect x="258" y="64" width="420" height="24" rx="3" fill="#d1495b"/>
+  <text x="672" y="81" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">3.00 TB  (1.0x)</text>
+
+  <!-- row 1: CSV + zlib, 1150 GB -> 161px -->
+  <text x="246" y="117" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328">CSV + zlib (gzip)</text>
+  <rect x="258" y="100" width="161" height="24" rx="3" fill="#8d99ae"/>
+  <text x="427" y="117" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328">1.15 TB  (2.6x)</text>
+
+  <!-- row 2: CSV + zstd-19, 776 GB -> 108.6px -->
+  <text x="246" y="153" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328">CSV + zstd -19</text>
+  <rect x="258" y="136" width="109" height="24" rx="3" fill="#577590"/>
+  <text x="375" y="153" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328">776 GB  (3.9x)</text>
+
+  <!-- row 3: Columnar + zstd-19, 540 GB -> 75.6px (highlight) -->
+  <text x="246" y="189" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2328">Columnar + zstd -19</text>
+  <rect x="258" y="172" width="76" height="24" rx="3" fill="#2f9e68"/>
+  <text x="342" y="189" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2328">540 GB  (5.6x)</text>
+
+  <!-- row 4: Columnar lossy, 514 GB -> 72px -->
+  <text x="246" y="225" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328">Columnar + zstd, lossy</text>
+  <rect x="258" y="208" width="72" height="24" rx="3" fill="#90be6d"/>
+  <text x="338" y="225" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#1f2328">514 GB  (5.8x)</text>
+
+  <!-- axis baseline + footnote -->
+  <line x1="258" y1="244" x2="678" y2="244" stroke="#d0d7de"/>
+  <text x="258" y="266" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#656d76">Projected from a 100 MB sample. Synthetic six-column table; not a model of any real breach.</text>
+</svg>

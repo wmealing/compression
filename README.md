@@ -8,9 +8,27 @@ I figured that I should be using [columnar](#columnar-storage) compression, whic
 
 This repository is a benchmark of row-oriented versus [columnar](#columnar-storage) storage for a [synthetic](#synthetic-data) user table, written in [Gleam](https://gleam.run/) on the [Erlang](https://www.erlang.org/) VM. It is an experiment to show how far a [Parquet](#parquet) / [ClickHouse](#clickhouse) style columnar layout can reduce storage compared with the same data exported as [CSV](#csv), and which encoding techniques contribute to the reduction.
 
+> **What this is not.** This is a storage benchmark on made-up data. It is not an analysis of the actual Woolworths breach, it says nothing about what was really taken, and it is not a tool for anyone to run on real stolen data.
+
+## Contents
+
+- [Short answer](#short-answer): the headline numbers
+- [How it works, in plain English](#how-it-works-in-plain-english): the six ideas, no jargon
+- [Caveats](#caveats): what the numbers do and do not mean
+- [Usage](#usage): how to run it
+- [Data model](#data-model): the table being compressed
+- [Method](#method): baselines, layout, and how each idea was tested
+- [Encoding details](#encoding-details): each technique with a worked example
+- [Results](#results): full tables at 1 MB and 3 TB
+- [Findings](#findings): what mattered and what did not
+- [Project layout](#project-layout): where the code lives
+- [Glossary](#glossary): every term, defined and linked
+
 ## Short answer
 
 Woolworths apparently had 3TB of data stolen, this would take quite a bit of time to ship out of the their their network so i made a 3 TB  user table like this one (see [Caveats](#caveats)). This table can be reduced to about 540 GB, 5.55 times smaller, by storing it column by column and compressing each column. An ordinary compressor applied to the whole file gets it to between 776 GB and 1.15 TB.
+
+![Bar chart: a 3 TB table falls to 1.15 TB with zlib, 776 GB with zstd level 19, and 540 GB with columnar storage plus zstd level 19.](assets/sizes-3tb.svg)
 
 | Method                                                                              | Size    | [Ratio](#compression-ratio) | Time at 100 Mbit/s | Time at 1 Gbit/s |
 |-------------------------------------------------------------------------------------|---------|-----------------------------|--------------------|------------------|
