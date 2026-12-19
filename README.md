@@ -37,6 +37,7 @@ pub type Person {
   )
 }
 ```
+
 Records are generated with the `blah` data library, with two changes to make the data closer to a production table:
 
 - `id` is built like a real ObjectId: a 4 byte creation timestamp, a 5 byte
@@ -61,7 +62,6 @@ The CSV is compressed as a single stream with zlib (level 6), zstd level 3 and z
 
 Each field is stored as a separate column. Each column is prefixed with a varint row count and is compressed independently, in the same way as a Parquet column chunk. The encodings are:
 
-|----------------------|---------------------------------------------------------------------------------------------------|
 | Column               | Encoding                                                                                          |
 |----------------------|---------------------------------------------------------------------------------------------------|
 | `id`                 | 12 raw bytes, or split into `id.time` (delta), `id.machine` (dictionary) and `id.counter` (delta) |
@@ -69,8 +69,6 @@ Each field is stored as a separate column. Each column is prefixed with a varint
 | `username`           | Length-prefixed UTF-8 strings                                                                     |
 | `last_signin`        | Unix seconds, delta or delta-of-delta, zigzag varint                                              |
 | `suburb`, `postcode` | Separate dictionary and delta columns, or one dictionary of `(suburb, postcode)` pairs            |
-|----------------------|---------------------------------------------------------------------------------------------------|
-
 
 Integers use unsigned LEB128 varints. Signed deltas are zigzag encoded first.
 
@@ -154,7 +152,6 @@ Sample: 100 MB of CSV, 1,132,067 rows. Projected row count at 3 TB: approximatel
 | Columnar, previous layout                          | 662.70 GB | 4.53x |
 | Columnar, best lossless                            | 540.23 GB | 5.55x |
 | Columnar, best + minute precision sign-ins (lossy) | 513.52 GB | 5.84x |
-|                                                    |           |       |
 
 Search steps, each relative to the best configuration at that point:
 
