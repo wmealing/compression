@@ -8,23 +8,11 @@ I figured that I should be using [columnar](#columnar-storage) compression, whic
 
 This repository is a benchmark of row-oriented versus [columnar](#columnar-storage) storage for a [synthetic](#synthetic-data) user table, written in [Gleam](https://gleam.run/) on the [Erlang](https://www.erlang.org/) VM. It is an experiment to show how far a [Parquet](#parquet) / [ClickHouse](#clickhouse) style columnar layout can reduce storage compared with the same data exported as [CSV](#csv), and which encoding techniques contribute to the reduction.
 
-> **What this is not.** This is a storage benchmark on made-up data. It is not an analysis of the actual Woolworths breach, it says nothing about what was really taken, and it is not a tool for anyone to run on real stolen data.
+> **What this isn't .** This is a storage benchmark on made-up data. It is not an analysis of the actual Woolworths breach, it says nothing about what was really taken, and it is not a tool for anyone to run on real stolen data.
 
-## Contents
+If yoou are unsure of a term, check out the [Glossary](#glossary) at the tail of this document.
 
-- [Short answer](#short-answer): the headline numbers
-- [How it works, in plain English](#how-it-works-in-plain-english): the six ideas, no jargon
-- [Caveats](#caveats): what the numbers do and do not mean
-- [Usage](#usage): how to run it
-- [Data model](#data-model): the table being compressed
-- [Method](#method): baselines, layout, and how each idea was tested
-- [Encoding details](#encoding-details): each technique with a worked example
-- [Results](#results): full tables at 1 MB and 3 TB
-- [Findings](#findings): what mattered and what did not
-- [Project layout](#project-layout): where the code lives
-- [Glossary](#glossary): every term, defined and linked
-
-## Short answer
+## The Short answer
 
 Woolworths apparently had 3TB of data stolen, this would take quite a bit of time to ship out of the their their network so i made a 3 TB  user table like this one (see [Caveats](#caveats)). This table can be reduced to about 540 GB, 5.55 times smaller, by storing it column by column and compressing each column. An ordinary compressor applied to the whole file gets it to between 776 GB and 1.15 TB.
 
@@ -40,7 +28,7 @@ Woolworths apparently had 3TB of data stolen, this would take quite a bit of tim
 
 Transfer times assume the full link speed is available, with no protocol overhead. The sizes are projected from a 100 MB sample; see [Projection](#projection).
 
-## How it works, in plain English
+## How it works
 
 1. **Store the table by column instead of by row.** All the names go together, all the suburbs go together, and so on. Values of the same kind sitting next to each other are far easier to compress than a mix of names, dates and numbers. See [columnar storage](#columnar-storage).
 2. **Store repeated values once.** There are only a few hundred suburbs, so each suburb name is stored once and every row stores a small number pointing to it. See [dictionary encoding](#dictionary-encoding).
