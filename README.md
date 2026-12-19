@@ -96,7 +96,14 @@ Each field is stored as a separate column. Each column is prefixed with a [varin
 
 Each technique can be switched on or off, together with the [sort key](#sort-key) and the [zstd](#zstd) level. The search starts from the **previous layout**: raw 12 byte ids, separate suburb and postcode columns, [varint](#varint) dictionary indices, zstd level 3, rows sorted by `(suburb, last_signin)`.
 
-The program then tries one change at a time on top of the best configuration found so far, and keeps the change only if the total compressed size goes down. This is a [greedy search](#greedy-search). Each run through the list of changes is a **pass**. Whether a change helps can depend on later changes, sort order in particular, so passes repeat until a full pass keeps nothing.
+Rather than assuming each technique helps, every one is tested on the same data. For each candidate change, the program:
+
+1. applies the change to the best configuration found so far;
+2. encodes the whole sample, decodes it again and checks the result matches the original (see [Verification](#verification));
+3. compresses each column and adds up the total size;
+4. keeps the change if the total is smaller than before, and discards it otherwise.
+
+This is a [greedy search](#greedy-search). Each run through the list of changes is a **pass**. Whether a change helps can depend on later changes, sort order in particular, so passes repeat until a full pass keeps nothing. The result is the best configuration this search found, together with a record of what each idea was worth, including the ones that made things worse.
 
 The candidate changes are:
 
@@ -262,7 +269,7 @@ The first version generated `id` as 24 random hex characters and `postcode` as a
 | Columnar, best [lossless](#lossless-and-lossy) | 217 KB | 4.62x |
 | Columnar, best + minute precision sign-ins ([lossy](#lossless-and-lossy)) | 208 KB | 4.81x |
 
-[Search](#search) steps, each relative to the best configuration at that point:
+**[Search](#search) steps.** Each row is one test: a single change applied to the best configuration found so far, encoded, verified, compressed and measured. *Kept* means the change made the output smaller and is included in every later row. *Dropped* means it made the output the same size or larger, so it was discarded and the next test starts from the same configuration as this one. The sizes are therefore not cumulative: a dropped row shows what that change would have cost, not a new starting point.
 
 | Pass | Change | Size | Ratio | Result |
 |---|---|---|---|---|
@@ -308,7 +315,7 @@ Sample: 100 MB of [CSV](#csv), 1,132,067 rows. Projected row count at 3 TB: appr
 | Columnar, best [lossless](#lossless-and-lossy) | 540.23 GB | 5.55x |
 | Columnar, best + minute precision sign-ins ([lossy](#lossless-and-lossy)) | 513.52 GB | 5.84x |
 
-[Search](#search) steps, each relative to the best configuration at that point:
+**[Search](#search) steps**, read the same way as the [1 MB table](#current-version-1-mb-11316-rows): each row tests one change against the best configuration so far, and only *kept* changes carry forward.
 
 | Pass | Change | Size | Ratio | Result |
 |---|---|---|---|---|
